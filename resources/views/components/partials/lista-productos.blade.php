@@ -58,4 +58,24 @@
             </div>
     </div>
     @endforeach
+    <div class="d-flex justify-content-center align-items-center pt-2 {{$productos->lastPage() < 2 ? 'd-none' : ''}}">
+            <ul class="pagination custom-pagination mt-2" id="pagination">
+              <li class="page-item">
+                    <a id="page-item-previus" href="{{$productos->previousPageUrl() == null ? 'javascript:void(0)' : $productos->previousPageUrl()}}" class="page-link bg-empresa-tres text-empresa-uno" style="cursor:pointer" aria-label="Previous">
+                  <span aria-hidden="true"><i class="bi bi-caret-left-fill"></i></span>
+                </a>
+              </li>
+              @for ($i = 1; $i <= $productos->lastPage(); $i++)
+              <li data-pag="{{$i}}" class="page-item  pag-btn {{$productos->currentPage() == $i ? 'active': ''}} current-page">
+                <a href="{{$productos->url($i)}}" class="page-link bg-empresa-tres text-empresa-uno ">{{$i}}</a>
+              </li>
+              @endfor
+              
+              <li class="page-item">
+                <a id="page-item-next" href="{{$productos->nextPageUrl() == null ? 'javascript:void(0)' : $productos->nextPageUrl()}}" class="page-link bg-empresa-tres text-empresa-uno" style="cursor:pointer" aria-label="Next" >
+                  <span aria-hidden="true"><i class="bi bi-caret-right-fill"></i></span>
+                </a>
+              </li>
+            </ul>
+    </div>
 </div>
